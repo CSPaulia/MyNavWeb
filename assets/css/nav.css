@@ -65,3 +65,146 @@
 .img-circle {
     padding: 7px 0;
 }
+
+/* ===== 左上角站点 Logo：Baobao.png 猫标 + 双语文字 =====
+   中文用 Noto Sans SC 900（可变字体，本机 wght 100-900，能拿到真 Black
+   而不是伪粗体），英文用 Segoe UI；缺字体的机器退到思源黑体/苹方/雅黑。 */
+
+/* xenon 原本左右各留 45px，加了 40px 猫标后文字只剩 190px 可用，收到 26px */
+.sidebar-menu .sidebar-menu-inner .logo-env {
+    padding-left: 26px;
+    padding-right: 26px;
+}
+
+.sidebar-menu .logo-env .logo a.logo-expanded {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.sidebar-menu .logo-env .logo .logo-mark {
+    display: block;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+}
+
+.sidebar-menu .logo-env .logo .logo-text {
+    display: block;
+    min-width: 0;
+}
+
+/* 上面的 display:flex 比 xenon 里隐藏 .logo-expanded 的规则更具体，
+   这里补两条同权重的覆盖，否则侧栏折叠后展开态和新字标会重叠显示。
+   不加媒体查询，条件与 xenon 原规则保持一致。 */
+.sidebar-menu.collapsed .logo-env .logo a.logo-expanded {
+    display: none;
+}
+
+.sidebar-menu .logo-env .logo .logo-title {
+    display: block;
+    color: #fff;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.12;
+    white-space: nowrap;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+                 "Microsoft YaHei", sans-serif;
+}
+
+/* 英文标题不需要中文字距，字号略收以免超出侧栏宽度 */
+.sidebar-menu .logo-env .logo .logo-title-en {
+    font-size: 24px;
+    letter-spacing: .5px;
+}
+
+.sidebar-menu .logo-env .logo .logo-sub {
+    display: block;
+    margin-top: 7px;
+    color: #8b8d94;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .25s ease;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.sidebar-menu .logo-env .logo a.logo-expanded:hover .logo-sub {
+    color: #c3c6cc;
+}
+
+/* 关于页顶部导航栏的同一套 Logo（浅色底，配色相反） */
+.navbar.horizontal-menu .navbar-inner .navbar-brand a.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.navbar.horizontal-menu .navbar-inner .navbar-brand .logo-mark {
+    display: block;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.navbar.horizontal-menu .navbar-inner .navbar-brand .logo-title {
+    display: block;
+    color: #2c2e2f;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+    white-space: nowrap;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+                 "Microsoft YaHei", sans-serif;
+}
+
+.navbar.horizontal-menu .navbar-inner .navbar-brand .logo-title-en {
+    font-size: 19px;
+    letter-spacing: .3px;
+}
+
+.navbar.horizontal-menu .navbar-inner .navbar-brand .logo-sub {
+    display: block;
+    margin-top: 5px;
+    color: #9aa0a6;
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 侧栏折叠后（80px）只留猫标，加一圈白描边和外发光，
+   让它在深色侧栏里的分量和原来的白底「饱」字块相当 */
+.sidebar-menu .logo-env .logo a.logo-collapsed {
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto;
+    text-decoration: none;
+}
+
+.sidebar-menu.collapsed .logo-env .logo a.logo-collapsed {
+    display: block;
+}
+
+.sidebar-menu .logo-env .logo a.logo-collapsed .logo-mark {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid #fff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .28),
+                0 0 14px rgba(255, 255, 255, .32);
+}
