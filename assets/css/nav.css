@@ -512,17 +512,13 @@ body.page-body {
     --art: 92%;
     border-radius: 23%;
 }
-.box2 .xe-user-img .logo-portrait {
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: 30% center;
-}
 
 /* Compensate for the transparent or white margins in the original assets. */
 .box2 img[data-src$="/connectedpapers.ico"] { --art: 115% }
 .box2 img[data-src$="/huggingface.svg"] { --art: 107% }
 .box2 img[data-src$="/overleaf-logo.png"] { --art: 106% }
 .box2 img[data-src$="/deepl.svg"] { --art: 106% }
+.box2 img[data-src$="/jienigui.png"] { --art: 120% }
 .box2 img[data-src$="/cspaulia-blog.jpg"] { --art: 125% }
 .box2 img[data-src$="/chatgpt.svg"] { --art: 116% }
 .box2 img[data-src$="/deepseek.svg"] { --art: 106% }
