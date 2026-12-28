@@ -17,6 +17,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
         const viewLinks = document.querySelectorAll('.language-switcher a, .logo-env .logo a, a[href="about.html"]');
         // The About page links directly to section anchors.
         const target = document.querySelector('.main-content h4 i:target');
